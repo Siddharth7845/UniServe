@@ -35,7 +35,11 @@ export function createApp() {
     res.json({
       ok: true,
       storage: storageConfigured ? 'cloudinary' : 'not-configured',
-      email: mailConfigured ? 'smtp' : 'not-configured',
+      email: mailConfigured ? (config.mail.brevoApiKey ? 'brevo-api' : 'smtp') : 'not-configured',
+      /* Temporary diagnostics: which build is running and whether the Brevo key was read. */
+      build: (process.env.RENDER_GIT_COMMIT || 'unknown').slice(0, 7),
+      brevoKeyLoaded: Boolean(config.mail.brevoApiKey),
+      mailFromSet: Boolean(config.mail.from),
     })
   })
 

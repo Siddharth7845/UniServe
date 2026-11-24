@@ -34,6 +34,8 @@ export const config = {
     user: (process.env.SMTP_USER || '').trim(),
     pass: process.env.SMTP_PASS || '',
     from: (process.env.MAIL_FROM || process.env.SMTP_USER || '').trim(),
+    /** Brevo web API key. Sends over HTTPS, so it works on hosts that block SMTP ports (Render's free plan). */
+    brevoApiKey: (process.env.BREVO_API_KEY || '').trim(),
   },
   seedOfficerPassword: process.env.SEED_OFFICER_PASSWORD || '',
   seedDemo: process.env.SEED_DEMO === 'true',
@@ -48,5 +50,6 @@ export const storageConfigured = Boolean(
 )
 
 export const mailConfigured = Boolean(
-  config.mail.host && config.mail.user && config.mail.pass && config.mail.from,
+  (config.mail.brevoApiKey && config.mail.from) ||
+    (config.mail.host && config.mail.user && config.mail.pass && config.mail.from),
 )
